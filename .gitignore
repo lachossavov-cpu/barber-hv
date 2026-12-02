@@ -1,0 +1,6 @@
+# local only: source videos, internal notes, unused photos
+video/
+README.md
+assets/shop/lounge.jpg
+assets/shop/facade.jpg
+assets/cuts/cut6.jpg

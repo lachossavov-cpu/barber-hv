@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barber HV — Kapper in Breda · Epelenberg 10</title>
+<meta name="description" content="Barber HV, kapper in Breda. Fades, tapers, baard en krullen. Epelenberg 10, Breda. Maak je afspraak via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/walk/f001.webp">
+<style>
+:root{
+  --ink:#0b0c0e;
+  --ink-2:#131518;
+  --ink-3:#1c1f23;
+  --line:#2a2e33;
+  --bone:#eef0f2;
+  --mute:#9aa1a9;
+  --glow:#f4f8ff;
+  --red:#d8322a;
+  --display:"Big Shoulders Display", Impact, sans-serif;
+  --body:"Instrument Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--bone);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px);pointer-events:none}
+.top > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.brand svg{width:26px;height:26px}
+.top nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;opacity:.8;transition:opacity .2s}
+.top nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--glow);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s, box-shadow .2s;box-shadow:0 0 0 0 rgba(244,248,255,.0)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 30px 0 rgba(244,248,255,.35)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--bone);border:1px solid rgba(238,240,242,.35)}
+.btn.ghost:hover{border-color:var(--bone);box-shadow:none}
+.top .btn{padding:10px 18px;font-size:14px}
+@media (max-width:760px){.top nav a:not(.btn){display:none}}
+
+/* ---------- walkthrough ---------- */
+.walk{position:relative;height:560vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;will-change:transform,opacity}
+.layer img{width:100%;height:100%;object-fit:cover}
+#l-facade img{object-position:50% 50%}
+#l-interior img{object-position:50% 45%}
+#l-chairs img{object-position:50% 40%}
+#l-cut img{object-position:50% 35%}
+#c5{bottom:clamp(80px,13vh,140px)}
+#c5 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#walkCanvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.65) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 60%, rgba(0,0,0,.75) 100%)}
+.tail{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+.flash{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%, #fff 0%, rgba(255,255,255,.85) 35%, rgba(255,255,255,0) 75%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.cap{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);opacity:0;will-change:opacity,transform;pointer-events:none}
+.cap.on{pointer-events:auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.mega{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.82;letter-spacing:-.005em;font-size:clamp(84px,17vw,260px)}
+.big{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.88;font-size:clamp(52px,9vw,128px)}
+#c1{bottom:clamp(90px,14vh,150px)}
+#c1 .mega{text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.cap .eyebrow{color:#c9ced4;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+#c1 p{margin-top:18px;max-width:30ch;font-size:clamp(16px,1.6vw,19px);color:#d8dce0}
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hint i{width:1px;height:44px;background:linear-gradient(var(--bone),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#c2{top:50%;transform:translateY(-50%);text-align:center}
+#c2::before{content:"";position:absolute;left:50%;top:50%;width:140%;height:260%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,0));z-index:-1}
+#c2 .big{text-shadow:0 4px 40px rgba(0,0,0,.7)}
+#c3{bottom:clamp(80px,13vh,140px)}
+#c3 p{margin-top:16px;max-width:34ch;color:#d8dce0;font-size:clamp(16px,1.5vw,18px)}
+#c4{bottom:clamp(80px,13vh,140px)}
+#c4 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.progress{position:absolute;right:clamp(16px,2.4vw,32px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.progress span{width:3px;height:26px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden;position:relative}
+.progress span b{position:absolute;inset:0;background:var(--glow);transform-origin:top;transform:scaleY(0)}
+
+/* ---------- strip ---------- */
+.strip{border-block:1px solid var(--line);overflow:hidden;background:var(--ink)}
+.strip .track{display:flex;gap:48px;padding:22px 0;width:max-content;animation:slide 32s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;letter-spacing:.02em}
+.strip .track span{display:flex;align-items:center;gap:48px;color:#cfd3d8}
+.strip .track span::after{content:"";width:14px;height:16px;background:var(--glow);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);opacity:.9}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(80px,12vw,160px) 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(48px,7vw,96px);line-height:.88}
+.head p{max-width:38ch;color:var(--mute);font-size:16px;line-height:1.6}
+
+/* werk */
+.cuts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cut{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--ink-3);text-decoration:none;isolation:isolate}
+.cut img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .5s;filter:grayscale(.35) contrast(1.05)}
+.cut:hover img{transform:scale(1.06);filter:none}
+.cut figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.cut figcaption small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--mute);margin-top:4px}
+.cut:nth-child(even){transform:translateY(36px)}
+@media (max-width:980px){.cuts{grid-template-columns:repeat(2,1fr)}.cut:nth-child(even){transform:none}.cut:last-child{grid-column:span 2;aspect-ratio:16/10}}
+.tt{margin-top:70px;display:flex;justify-content:center}
+
+/* zaak */
+.zaak{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.zaak ul{margin-top:0}
+.zaak .pics{display:grid;grid-template-columns:1fr .62fr;gap:14px;align-items:end}
+.zaak .pics img{border-radius:14px;width:100%;object-fit:cover}
+.zaak .pics img:first-child{aspect-ratio:3/4}
+.zaak .pics img:last-child{aspect-ratio:3/5;margin-bottom:-40px}
+.zaak h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(48px,6.4vw,88px);line-height:.88;margin-bottom:24px}
+.zaak p{color:#c4c9cf;line-height:1.7;font-size:17px;max-width:44ch}
+.zaak ul{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.zaak li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.zaak li span:last-child{color:var(--mute);font-size:14px;text-align:right}
+@media (max-width:900px){.zaak{grid-template-columns:1fr}.zaak .pics img:last-child{margin-bottom:0}}
+
+/* afspraak */
+.book{background:var(--ink-2);border-top:1px solid var(--line);overflow:hidden}
+.book .hexbg{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.book .grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:stretch}
+.book h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(56px,8vw,120px);line-height:.85}
+.book .lead{margin:22px 0 34px;color:#c4c9cf;font-size:18px;line-height:1.6;max-width:36ch}
+.book .row{display:flex;gap:12px;flex-wrap:wrap}
+.facts{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+.facts dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.facts dd{font-size:17px;line-height:1.45}
+.facts dd a{text-decoration:none;border-bottom:1px solid rgba(238,240,242,.3)}
+.facts dd a:hover{border-color:var(--bone)}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--ink-3)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+@media (max-width:900px){.book .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:34px 0 110px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* sticky mobile cta */
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:none;justify-content:center}
+.sticky .btn{width:100%;justify-content:center;padding:16px 22px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+@media (max-width:760px){.sticky{display:flex}footer{padding-bottom:120px}.hint{display:none}#c1{bottom:120px}}
+.sticky{transition:opacity .3s}
+.sticky.hide{opacity:0;pointer-events:none}
+
+/* booking sheet */
+.btn[data-book]{cursor:pointer;border:0;font-family:inherit}
+.bk{border:0;padding:0;margin:auto;width:min(560px,100%);max-height:min(860px,100%);background:var(--ink-2);color:var(--bone);border-radius:22px;box-shadow:0 30px 120px rgba(0,0,0,.7);overflow:hidden}
+.bk::backdrop{background:rgba(5,6,8,.72);backdrop-filter:blur(6px)}
+.bk[open]{display:flex;flex-direction:column;animation:bkIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes bkIn{from{opacity:0;transform:translateY(30px)}}
+.bk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 26px 8px}
+.bk-head h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:44px;line-height:.9}
+.bk-head p{color:var(--mute);font-size:14px;margin-top:8px}
+.bk-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);font-size:22px;line-height:1;cursor:pointer}
+.bk-body{flex:1 1 auto;min-height:120px;overflow-y:auto;overflow-x:hidden;padding:8px 26px 8px;overscroll-behavior:contain}
+.bk fieldset{border:0;margin:18px 0 0}
+.bk legend{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-inline:-26px;padding-inline:26px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--ink-3);color:var(--bone);border-radius:12px;padding:11px 14px;font:500 14px var(--body);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:#4a5058}
+.chip[aria-pressed="true"]{background:var(--glow);border-color:var(--glow);color:var(--ink)}
+.chip.day{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:10px 8px;gap:2px}
+.chip.day b{font:900 22px var(--display)}
+.chip.day small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.bk input[type=text]{width:100%;background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--bone);font:500 15px var(--body)}
+.bk input[type=text]:focus{outline:none;border-color:var(--bone)}
+.bk-foot{padding:16px 26px 24px;border-top:1px solid var(--line);background:var(--ink-2)}
+.bk-sum{font-size:14px;color:var(--mute);margin-bottom:12px;min-height:20px}
+.bk-sum strong{color:var(--bone);font-weight:600}
+.bk-foot .btn{width:100%;justify-content:center;padding:16px 22px}
+.bk-foot .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+.bk-note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+@media (max-width:600px){
+  .bk{margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;border-radius:22px 22px 0 0}
+  @keyframes bkIn{from{transform:translateY(100%)}}
+  .bk-head h2{font-size:38px}
+}
+html.bk-lock{overflow:hidden}
+@media (max-height:640px){.bk-head{padding-top:18px}.bk-head h2{font-size:30px}.bk-head h2 br{display:none}.bk-head p{display:none}.bk-note{display:none}.bk-foot{padding-block:12px 14px}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  .walk{height:auto}
+  .stage{position:relative;height:100vh}
+  .layer:not(#l-facade){display:none}
+  .cap{opacity:1!important;transform:none!important}
+  #c2,#c3,#c4,#c5,.hint,.progress{display:none}
+  .strip .track{animation:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Barber HV">
+    <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M7 2h12l6 11-6 11H7L1 13z" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 8v10M16.5 8v10M9.5 13h7" stroke="currentColor" stroke-width="2.2"/></svg>
+    Barber HV
+  </a>
+  <nav>
+    <a href="#werk">Werk</a>
+    <a href="#zaak">De zaak</a>
+    <a href="#afspraak">Locatie</a>
+    <button class="btn" type="button" data-book>Boek nu</button>
+  </nav>
+</header>
+
+<!-- ===== Walkthrough: van de straat naar de stoel ===== -->
+<section class="walk" id="top" aria-label="Loop binnen bij Barber HV">
+  <div class="stage">
+    <div class="layer" id="l-facade"><img src="assets/walk/f001.webp" alt="Gevel van Barber HV aan de Epelenberg 10 in Breda"></div>
+    <div class="layer" id="l-interior" style="opacity:0"><img src="assets/shop/interior.jpg" alt="Binnen bij Barber HV: zeshoekige lichtplafond en barberstoelen" loading="eager"></div>
+    <div class="layer" id="l-chairs" style="opacity:0"><img src="assets/shop/chairs.jpg" alt="Barbers aan het werk bij Barber HV" loading="eager"></div>
+    <canvas id="walkCanvas"></canvas>
+    <div class="layer" id="l-cut" style="opacity:0"><img src="assets/cuts/cut3.jpg" alt="Burst fade met krullen, gemaakt bij Barber HV"></div>
+
+
+    <div class="flash" id="flash"></div>
+    <div class="tail" id="tail"></div>
+    <div class="shade"></div>
+
+    <div class="cap on" id="c1">
+      <div class="eyebrow">Epelenberg 10 · Breda</div>
+      <h1 class="mega">Barber<br>HV</h1>
+      <p>Fades, tapers en baard. Scherp gesneden, strak afgewerkt.</p>
+    </div>
+    <div class="cap" id="c2">
+      <div class="big">Stap binnen</div>
+    </div>
+    <div class="cap" id="c3">
+      <div class="eyebrow">Binnen</div>
+      <div class="big">Licht aan.<br>Tondeuse aan.</div>
+      <p>Ruime zaak, zes­hoekig lichtplafond en stoelen die klaarstaan.</p>
+    </div>
+    <div class="cap" id="c4">
+      <div class="eyebrow">Jouw beurt</div>
+      <div class="big">Neem<br>plaats.</div>
+      <div class="row">
+        <button class="btn" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek nu</button>
+        <a class="btn ghost" href="#werk">Bekijk ons werk</a>
+      </div>
+    </div>
+
+    <div class="cap" id="c5">
+      <div class="eyebrow">Ons werk</div>
+      <div class="big">Vers uit<br>de stoel.</div>
+      <div class="row"><a class="btn" href="#werk">Bekijk alle cuts</a></div>
+    </div>
+
+    <div class="hint" id="hint"><span>Scroll</span><i></i></div>
+    <div class="progress" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span></div>
+  </div>
+</section>
+
+
+<!-- ===== Werk ===== -->
+<section class="block" id="werk" style="padding-top:clamp(28px,4vw,56px)">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Meer<br>werk</h2>
+      <p>Recent werk uit de zaak. Meer cuts en video's op onze TikTok.</p>
+    </div>
+    <div class="cuts">
+      <a class="cut reveal" href="https://www.tiktok.com/@barber.hv/video/7713339452126498070" target="_blank" rel="noopener"><img src="assets/cuts/cut1.jpg" alt="Krullen met taper" loading="lazy"><figcaption>Curly taper<small>Krullen · fade</small></figcaption></a>
+      <a class="cut reveal" href="https://www.tiktok.com/@barber.hv/video/7709556187628391702" target="_blank" rel="noopener"><img src="assets/cuts/cut2.jpg" alt="Korte coupe met low taper" loading="lazy"><figcaption>Low taper<small>Strak · kort</small></figcaption></a>
+      <a class="cut reveal" href="https://www.tiktok.com/@barber.hv/photo/7706674313902050582" target="_blank" rel="noopener"><img src="assets/cuts/cut3.jpg" alt="Burst fade met krullen" loading="lazy"><figcaption>Burst fade<small>Krullen · lijn</small></figcaption></a>
+      <a class="cut reveal" href="https://www.tiktok.com/@barber.hv/photo/7704447116889869590" target="_blank" rel="noopener"><img src="assets/cuts/cut4.jpg" alt="Slick back met taper fade en baard" loading="lazy"><figcaption>Fade + baard<small>Slick back</small></figcaption></a>
+      <a class="cut reveal" href="https://www.tiktok.com/@barber.hv/video/7702203712558714134" target="_blank" rel="noopener"><img src="assets/cuts/cut5.jpg" alt="Taper fade in de nek" loading="lazy"><figcaption>Taper fade<small>Nek · clean</small></figcaption></a>
+    </div>
+    <div class="tt reveal">
+      <a class="btn ghost" href="https://www.tiktok.com/@barber.hv" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-1.8-2.5V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>
+        Volg @barber.hv
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== De zaak ===== -->
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="block" id="zaak" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap zaak">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:18px">De zaak</div>
+      <h2>Kapper in<br>Breda</h2>
+      <p>Bij Barber HV draait alles om een scherpe cut. Van een klassieke taper tot een burst fade in krullen: je zegt wat je wilt, wij zetten de lijnen.</p>
+    </div>
+    <div class="reveal">
+      <ul>
+        <li><span>Knippen</span><span>Schaar &amp; tondeuse</span></li>
+        <li><span>Fade &amp; taper</span><span>Low, mid, high, burst</span></li>
+        <li><span>Knippen + baard</span><span>Contouren &amp; scheren</span></li>
+        <li><span>Baard trimmen</span><span>Strakke lijnen</span></li>
+        <li><span>Kids</span><span>Ook voor de kleintjes</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Afspraak & locatie ===== -->
+<section class="block book" id="afspraak">
+  <svg class="hexbg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="hex2" width="120" height="69.28" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+        <path d="M20 0h40l20 34.64-20 34.64H20L0 34.64z M80 34.64h40" fill="none" stroke="#f4f8ff" stroke-opacity=".07" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="700" fill="url(#hex2)"/>
+  </svg>
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:18px">Afspraak</div>
+      <h2>Maak nu je<br>afspraak</h2>
+      <p class="lead">Kies je behandeling, dag en tijd. Je aanvraag komt direct bij ons binnen via WhatsApp en we bevestigen snel.</p>
+      <div class="row">
+        <button class="btn" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek nu</button>
+        <a class="btn ghost" href="#" data-wa>WhatsApp ons</a>
+        <a class="btn ghost" href="tel:+31622144830">Bel 06 22144830</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Adres</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Epelenberg+10+Breda" target="_blank" rel="noopener">Epelenberg 10<br>Breda</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="#" data-wa>06 22144830</a></dd></div>
+        <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@barber.hv" target="_blank" rel="noopener">@barber.hv</a></dd></div>
+        <div><dt>Snapchat</dt><dd>Barber hv</dd></div>
+      </dl>
+    </div>
+    <div class="map reveal">
+      <iframe title="Kaart: Epelenberg 10, Breda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Epelenberg+10,+Breda&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Barber HV · Epelenberg 10, Breda</span>
+    <span>Kapper · Fades · Baard</span>
+  </div>
+</footer>
+
+<dialog class="bk" id="book" aria-labelledby="bkTitle">
+  <form method="dialog" class="bk-head">
+    <div>
+      <h2 id="bkTitle">Boek je<br>afspraak</h2>
+      <p>Epelenberg 10 · Breda</p>
+    </div>
+    <button class="bk-x" value="close" aria-label="Sluiten">&times;</button>
+  </form>
+  <div class="bk-body">
+    <fieldset><legend>Behandeling</legend><div class="chips" id="bkService"></div></fieldset>
+    <fieldset><legend>Dag</legend><div class="chips scroll" id="bkDay"></div></fieldset>
+    <fieldset><legend>Tijd</legend><div class="chips" id="bkTime"></div></fieldset>
+    <fieldset><legend><label for="bkName">Je naam</label></legend><input type="text" id="bkName" autocomplete="given-name" placeholder="Voornaam"></fieldset>
+  </div>
+  <div class="bk-foot">
+    <div class="bk-sum" id="bkSum">Kies een behandeling, dag en tijd.</div>
+    <a class="btn" id="bkSend" href="#" target="_blank" rel="noopener" aria-disabled="true">Verstuur via WhatsApp</a>
+    <div class="bk-note">Je afspraak staat vast zodra wij hem bevestigen.</div>
+  </div>
+</dialog>
+
+<div class="sticky"><button class="btn" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Boek nu</button></div>
+
+<script>
+/* ---------- settings ---------- */
+const SITE = {
+  whatsapp: "31622144830",
+  waText: "Hoi Barber HV, ik wil graag een afspraak maken.",
+  // Booking sheet ("Boek nu"): the request is sent as a WhatsApp message, the barber confirms.
+  // Adjust to the real opening hours: closedDays uses 0 = Sunday … 6 = Saturday.
+  services: ["Knippen", "Fade & taper", "Knippen + baard", "Baard trimmen", "Kids"],
+  times: ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"],
+  closedDays: [],
+  bookDays: 14,
+  // AI walkthrough (Higgsfield MiniMax H3 2K, two clips with a crossfade, graded): frames in assets/walk/f001.jpg ...
+  // Set to 0 to fall back to the zooming photos.
+  walkFrames: 150,
+  walkPath: n => `assets/walk/f${String(n).padStart(3,"0")}.webp`
+};
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+const waUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.waText)}`;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waUrl; a.target = "_blank"; a.rel = "noopener"; });
+
+/* ---------- booking sheet ---------- */
+(() => {
+  const dlg = document.getElementById("book");
+  const send = document.getElementById("bkSend"), sum = document.getElementById("bkSum"), name = document.getElementById("bkName");
+  const pick = { service: null, day: null, time: null };
+  const fmtLong = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+  const wd = new Intl.DateTimeFormat("nl-NL", { weekday: "short" });
+  const mo = new Intl.DateTimeFormat("nl-NL", { month: "short" });
+
+  function chips(el, items, key) {
+    el.innerHTML = "";
+    items.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (it.cls ? " " + it.cls : "");
+      b.innerHTML = it.html || it.label; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        el.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true"); pick[key] = it.value; update();
+      });
+      el.appendChild(b);
+    });
+  }
+  chips(document.getElementById("bkService"), SITE.services.map(s => ({ label: s, value: s })), "service");
+  chips(document.getElementById("bkTime"), SITE.times.map(t => ({ label: t, value: t })), "time");
+  const days = [];
+  for (let i = 0, d = new Date(); days.length < SITE.bookDays && i < 60; i++, d.setDate(d.getDate() + 1)) {
+    if (SITE.closedDays.includes(d.getDay())) continue;
+    const day = new Date(d);
+    const top = i === 0 ? "Vandaag" : i === 1 ? "Morgen" : wd.format(day).replace(".", "");
+    days.push({ cls: "day", value: day, html: `<small>${top}</small><b>${day.getDate()}</b><small>${mo.format(day).replace(".", "")}</small>` });
+  }
+  chips(document.getElementById("bkDay"), days, "day");
+
+  function update() {
+    const ok = pick.service && pick.day && pick.time;
+    const parts = [pick.service, pick.day && fmtLong.format(pick.day), pick.time].filter(Boolean);
+    sum.innerHTML = parts.length ? parts.map(p => `<strong>${p}</strong>`).join(" · ") : "Kies een behandeling, dag en tijd.";
+    send.setAttribute("aria-disabled", ok ? "false" : "true");
+    const msg = ["Hoi Barber HV, ik wil graag een afspraak boeken.",
+      `Behandeling: ${pick.service || "-"}`,
+      `Dag: ${pick.day ? fmtLong.format(pick.day) : "-"}`,
+      `Tijd: ${pick.time || "-"}`,
+      name.value.trim() ? `Naam: ${name.value.trim()}` : ""].filter(Boolean).join("\n");
+    send.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+  }
+  name.addEventListener("input", update);
+  update();
+
+  const open = () => { document.documentElement.classList.add("bk-lock"); dlg.showModal(); };
+  document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", open));
+  dlg.addEventListener("close", () => document.documentElement.classList.remove("bk-lock"));
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  send.addEventListener("click", () => setTimeout(() => dlg.close(), 300));
+})();
+
+/* marquee */
+const words = ["Skin fade","Taper","Burst fade","Krullen","Baard","Kids","Line-up","Slick back"];
+document.getElementById("track").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- walkthrough ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const walk = document.querySelector(".walk");
+const L = { f: document.getElementById("l-facade"), i: document.getElementById("l-interior"), c: document.getElementById("l-chairs") };
+const caps = [1,2,3,4,5].map(n => document.getElementById("c"+n));
+const flash = document.getElementById("flash");
+const hint = document.getElementById("hint");
+const tail = document.getElementById("tail");
+const lcut = document.getElementById("l-cut");
+const bars = [...document.querySelectorAll(".progress b")];
+const sticky = document.querySelector(".sticky");
+
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const seg = (p,a,b) => clamp((p-a)/(b-a));
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+const bump = (p,a,b,c,d) => Math.min(seg(p,a,b), 1 - seg(p,c,d)); // fade in a→b, out c→d
+
+/* door position inside the facade photo (fraction of the visible frame) */
+function setOrigin(){
+  L.f.style.transformOrigin = "55.5% 58%";
+  L.i.style.transformOrigin = "62% 52%";
+  L.c.style.transformOrigin = "60% 55%";
+}
+setOrigin();
+
+/* optional frame scrubber */
+const canvas = document.getElementById("walkCanvas");
+const frames = [];
+if (SITE.walkFrames > 0 && !reduce) {
+  canvas.style.display = "block";
+  L.i.style.display = L.c.style.display = "none"; // facade photo stays underneath until frames arrive
+  for (let n = 1; n <= SITE.walkFrames; n++) frames.push(new Image());
+  // load coarse-to-fine (every 8th, then every 4th, ...) so scrolling works before everything arrives
+  const order = [];
+  for (const step of [8, 4, 2, 1]) for (let i = 0; i < SITE.walkFrames; i += step) if (!order.includes(i)) order.push(i);
+  order.forEach(i => {
+    const im = frames[i];
+    im.decoding = "async";
+    im.onload = () => { if (i === 0 || i === lastIdx) requestAnimationFrame(render); };
+    im.src = SITE.walkPath(i + 1);
+  });
+}
+let lastIdx = -1;
+function drawFrame(p){
+  let idx = Math.min(frames.length-1, Math.floor(p * frames.length));
+  lastIdx = idx;
+  while (idx > 0 && !(frames[idx].complete && frames[idx].naturalWidth)) idx--; // nearest loaded frame
+  const im = frames[idx]; if (!im || !im.complete || !im.naturalWidth) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(im, (w - im.naturalWidth*s)/2, (h - im.naturalHeight*s)/2, im.naturalWidth*s, im.naturalHeight*s);
+}
+
+function render(){
+  const r = walk.getBoundingClientRect();
+  const total = walk.offsetHeight - innerHeight;
+  const p = clamp(-r.top / total);
+
+  if (frames.length) {
+    drawFrame(p);
+  } else {
+    // 1. facade: push in towards the door
+    const fz = ease(seg(p, .06, .40));
+    L.f.style.transform = `scale(${1 + fz*5.2})`;
+    L.f.style.opacity = 1 - seg(p, .32, .40);
+    // 2. interior: arrive through the door, then walk forward
+    const iIn = seg(p, .32, .42);
+    const iWalk = ease(seg(p, .40, .72));
+    L.i.style.opacity = iIn * (1 - seg(p, .66, .74));
+    L.i.style.transform = `scale(${1.5 - .5*ease(iIn) + iWalk*1.25})`;
+    // 3. chairs: settle into the chair
+    const cIn = seg(p, .66, .76);
+    L.c.style.opacity = cIn;
+    L.c.style.transform = `scale(${1.35 - .35*ease(seg(p, .66, .95))})`;
+    // light flash when crossing the door
+    flash.style.opacity = bump(p, .30, .36, .36, .44) * .85;
+  }
+
+  // captions
+  const o = [
+    1 - seg(p, .03, .12),
+    bump(p, .17, .23, .28, .33),
+    bump(p, .44, .50, .58, .62),
+    bump(p, .68, .73, .80, .84),
+    seg(p, .90, .95)
+  ];
+  caps.forEach((c, k) => {
+    c.style.opacity = o[k];
+    c.style.transform = k === 1 ? `translateY(calc(-50% + ${(1-o[k])*20}px))` : `translateY(${(1-o[k])*24}px)`;
+    c.classList.toggle("on", o[k] > .5);
+  });
+  hint.style.opacity = 1 - seg(p, 0, .04);
+  const cutIn = seg(p, .82, .92);
+  lcut.style.opacity = cutIn;
+  lcut.style.transform = `scale(${1.12 - .12*ease(cutIn)})`;
+  tail.style.opacity = 0;
+  sticky.classList.toggle("hide", o[3] > .3 && p < 1);
+  bars[0].style.transform = `scaleY(${seg(p, 0, .40)})`;
+  bars[1].style.transform = `scaleY(${seg(p, .40, .72)})`;
+  bars[2].style.transform = `scaleY(${seg(p, .72, 1)})`;
+}
+
+if (!reduce) {
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { render(); ticking = false; }); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  render();
+}
+</script>
+</body>
+</html>
